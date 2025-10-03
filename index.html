@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Atrapa la Batiseñal</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to top, #000 60%, #111);
+      font-family: Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 10px;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .bat-signal {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, yellow 40%, transparent 70%);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 20px rgba(255, 255, 100, 0.9);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .bat-signal img {
+      width: 50px;
+      height: auto;
+      filter: drop-shadow(0 0 5px black);
+    }
+
+    .bat-signal:hover {
+      transform: scale(1.2);
+    }
+
+    #score {
+      font-size: 20px;
+      margin: 5px;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 22px;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    #message.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>🦇 Atrapa la Batiseñal 🦇</h1>
+  <div id="score">Puntos: 0</div>
+  <div id="gameArea"></div>
+  <div id="message">🌌 Gracias por ser tan detallista conmigo, mi Batman favorito 🖤✨</div>
+
+  <script>
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+    const message = document.getElementById("message");
+    let score = 0;
+    let gameInterval;
+
+    function spawnBatSignal() {
+      const signal = document.createElement("div");
+      signal.classList.add("bat-signal");
+
+      const img = document.createElement("img");
+      img.src = "https://upload.wikimedia.org/wikipedia/commons/8/8a/Batman_logo.svg";
+      signal.appendChild(img);
+
+      const x = Math.random() * (gameArea.clientWidth - 80);
+      const y = Math.random() * (gameArea.clientHeight - 80);
+      signal.style.left = `${x}px`;
+      signal.style.top = `${y}px`;
+
+      signal.onclick = () => {
+        score++;
+        scoreDisplay.textContent = `Puntos: ${score}`;
+        signal.remove();
+
+        if (score === 10) {
+          clearInterval(gameInterval);
+          message.classList.add("show");
+        }
+      };
+
+      gameArea.appendChild(signal);
+
+      // Desaparece después de 1.5s si no lo atrapas
+      setTimeout(() => {
+        if (signal.parentElement) signal.remove();
+      }, 1500);
+    }
+
+    function startGame() {
+      gameInterval = setInterval(spawnBatSignal, 1200);
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
